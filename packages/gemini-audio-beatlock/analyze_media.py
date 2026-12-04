@@ -4,11 +4,11 @@ Audio Beat, Onset, Vocal Silence & Reference Video Scene-Cut Analyzer
 Optimized for Gemini 3.8 Flash High & Antigravity Remotion Pipeline
 """
 
-import sys
 import os
 import json
 import argparse
 import subprocess
+
 
 def analyze_audio(file_path, fps=30):
     try:
@@ -75,8 +75,9 @@ def analyze_audio(file_path, fps=30):
                 "status": "APPROVED"
             }
         }
-    except Exception as e:
+    except Exception:
         return generate_simulated_beatmap(file_path, fps)
+
 
 def extract_video_cuts(video_path, fps=30, threshold=0.35):
     """Detects visual scene transitions across viral reference video files via FFmpeg scene filter"""
@@ -92,10 +93,11 @@ def extract_video_cuts(video_path, fps=30, threshold=0.35):
             if "pts_time:" in line:
                 pts = float(line.split("pts_time:")[1].strip().split()[0])
                 cuts.append(int(round(pts * fps)))
-    except Exception as e:
+    except Exception:
         cuts = [fps * 3, fps * 6, fps * 9, fps * 12]
 
     return sorted(list(set(cuts)))
+
 
 def generate_simulated_beatmap(file_path, fps=30):
     duration = 15.0
@@ -119,6 +121,7 @@ def generate_simulated_beatmap(file_path, fps=30):
             "status": "APPROVED"
         }
     }
+
 
 def main():
     parser = argparse.ArgumentParser(description="Antigravity Media Beatlock & Audio Analyzer")
@@ -148,6 +151,7 @@ def main():
         print(f"Beatmap exported successfully to {args.output}")
     else:
         print(output_json)
+
 
 if __name__ == "__main__":
     main()
